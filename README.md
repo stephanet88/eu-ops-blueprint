@@ -35,4 +35,4 @@ If you want to cut your cloud bill and move to EU-owned servers without hiring a
 * **Production Migration (from EUR 490):** Full migration off Vercel, Render, or AWS to your own Hetzner EU account with CI/CD, encrypted backups, and handover docs. You own the servers and Git repo.
 * **Async EU Ops Retainer (EUR 199/mo per stack):** Security patching, weekly verified backup restore checks, uptime/disk/TLS monitoring, and async next-evening engineering support.
 
-Contact: Stephane T. (Luxembourg, senior Linux/DevOps engineer) at `hello@ackly.app`.
+Contact: Stephane T. (Luxembourg, senior Linux/DevOps engineer) at `hello@ackly.app` or [ackly.app/eu-ops](https://ackly.app/eu-ops/).
