@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed EU Self-Hosting &amp; Ops | Move off Vercel, Render &amp; AWS to Hetzner EU</title>
+<meta name="description" content="Fixed-price migration off Vercel, Render and AWS to your own Hetzner EU servers, plus async monthly Linux/Docker operations for EU SaaS teams and agencies.">
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --ink: #111111;
+    --muted: #52525b;
+    --rule: #e4e4e7;
+    --accent: #0f172a;
+    --accent-soft: #f4f4f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--rule); background: var(--surface); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .brand { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 20px; font-size: 0.9rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  main { padding: 56px 0 72px; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 650; }
+  h2 { font-size: 1.35rem; letter-spacing: -0.02em; margin: 48px 0 14px; font-weight: 600; }
+  h3 { font-size: 1.02rem; margin: 0 0 6px; font-weight: 600; }
+  p { margin: 0 0 16px; color: var(--muted); }
+  .lede { font-size: 1.1rem; color: var(--ink); max-width: 62ch; margin-bottom: 26px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 40px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 8px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+  }
+  .btn--ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; background: var(--accent-soft); color: var(--ink); }
+  tr:last-child td { border-bottom: 0; }
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 32px; }
+  .tier { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .price { font-size: 1.45rem; font-weight: 650; color: var(--ink); letter-spacing: -0.02em; margin: 8px 0 12px; }
+  .tier p { font-size: 0.9rem; margin-bottom: 14px; }
+  ul.clean { padding-left: 18px; color: var(--muted); margin: 0 0 20px; }
+  ul.clean li { margin-bottom: 8px; }
+  .note { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; font-size: 0.92rem; color: var(--ink); }
+  footer { border-top: 1px solid var(--rule); padding: 24px 0 40px; font-size: 0.86rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">EU Ops Blueprint</a>
+    <nav aria-label="Sections">
+      <a href="#cost">Cost</a>
+      <a href="#stack">Stack</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#who">Who runs it</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <h1>Move your EU SaaS off US cloud billing without hiring a DevOps engineer.</h1>
+  <p class="lede">Fixed-price migration from Vercel, Render, or AWS to your own Hetzner EU servers, paired with async monthly Linux, Docker, backup, and security operations. You own the servers, the domain, and every line of config.</p>
+
+  <div class="actions">
+    <a class="btn" href="mailto:hello@ackly.app?subject=EU%20Self-Hosting%20Audit&amp;body=Current%20stack%20(framework%20%2B%20DB)%3A%0ACurrent%20monthly%20hosting%20bill%3A%0AMain%20reason%20(cost%20%2F%20GDPR%20%2F%20lock-in)%3A">Request a 48h migration audit</a>
+    <a class="btn btn--ghost" href="#stack">Inspect the open-source stack</a>
+  </div>
+
+  <div class="note">
+    <strong>Who this is for:</strong> EU SaaS teams and digital agencies spending $300 to $2,000+/month on US PaaS/cloud stacks, or facing GDPR and US CLOUD Act questions from European customers. If your Vercel bill is $20/month, stay on Vercel.
+  </div>
+
+  <h2 id="cost">Typical monthly infrastructure savings</h2>
+  <table aria-label="Infrastructure cost comparison">
+    <thead>
+      <tr><th>Layer</th><th>US Managed PaaS</th><th>Your Hetzner EU Node</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>App compute &amp; bandwidth (20 TB incl.)</td><td>$120 to $600 / mo</td><td>EUR 10.49 / mo (4 vCPU, 8 GB RAM)</td></tr>
+      <tr><td>PostgreSQL + encrypted off-site backups</td><td>$75 to $300 / mo</td><td>EUR 3.81 / mo (1 TB EU Storage Box)</td></tr>
+      <tr><td>TLS, security headers, uptime &amp; disk alerts</td><td>$30 to $100 / mo</td><td>EUR 0 (Caddy 2 + automated checks)</td></tr>
+      <tr><td><strong>Infrastructure total</strong></td><td><strong>$225 to $1,000+ / mo</strong></td><td><strong>~EUR 15 / mo fixed</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="stack">What gets deployed in your account</h2>
+  <ul class="clean">
+    <li><strong>Hardened Debian node in Germany or Finland:</strong> SSH key-only access, UFW firewall (80/443/SSH), Fail2ban, automatic security patches, non-root deploy user.</li>
+    <li><strong>Zero-downtime Docker Compose + Caddy 2:</strong> Automatic Let's Encrypt TLS, strict security headers, GitHub Actions deploy pipeline on push.</li>
+    <li><strong>Verified encrypted PostgreSQL backups:</strong> Daily <code>pg_dump</code> encrypted with <code>age</code>, synced off-site to EU storage, with automated restore tests and failure alerts.</li>
+    <li><strong>Monitoring without SaaS bloat:</strong> HTTP health, disk usage, TLS expiry, and container watchdog alerts straight to Slack, email, or ntfy.</li>
+  </ul>
+
+  <h2 id="pricing">Fixed, public pricing</h2>
+  <div class="tiers">
+    <div class="tier">
+      <div>
+        <h3>Migration Audit</h3>
+        <div class="price">EUR 149</div>
+        <p>Written architecture plan, exact Hetzner sizing, monthly savings breakdown, and GDPR/CLOUD Act checklist within 48 hours. Credited in full if you proceed.</p>
+      </div>
+      <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=EU%20Self-Hosting%20Audit%20(EUR%20149)">Book audit</a>
+    </div>
+
+    <div class="tier">
+      <div>
+        <h3>Production Migration</h3>
+        <div class="price">From EUR 490</div>
+        <p>Full migration of your app and Postgres database to your Hetzner EU account, CI/CD pipeline, encrypted off-site backups, staging cutover, and full handover docs.</p>
+      </div>
+      <a class="btn" href="mailto:hello@ackly.app?subject=EU%20Production%20Migration">Scope migration</a>
+    </div>
+
+    <div class="tier">
+      <div>
+        <h3>Async EU Ops</h3>
+        <div class="price">EUR 199 / mo</div>
+        <p>Hands-off ongoing operations: OS &amp; Docker security patching, weekly backup restore verification, 24/7 automated monitoring, and next-business-evening async fixes.</p>
+      </div>
+      <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=Async%20EU%20Ops%20Retainer">Ask about ops</a>
+    </div>
+  </div>
+  <p><strong>Operational boundary:</strong> All communication is async by email or shared issue tracker. Monitoring runs 24/7; human intervention is next-business-evening async (not a 15-minute 24/7 pager SLA).</p>
+
+  <h2 id="who">Who does the work</h2>
+  <p>Built and run by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior software and Linux/DevOps engineer based in Luxembourg. No offshore handoffs, no proprietary control plane lock-in: every script and Compose file lives in your own Git repository.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    Luxembourg · <a href="mailto:hello@ackly.app">hello@ackly.app</a> · Independent service, not affiliated with Hetzner, Vercel, or Render.
+  </div>
+</footer>
+</body>
+</html>
