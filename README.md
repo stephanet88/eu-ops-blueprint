@@ -4,6 +4,8 @@ Production baseline for running a Next.js, Node, or Python SaaS application with
 
 Built for EU SMB SaaS teams and digital agencies moving off USD 300 to 2,000+/month US PaaS/cloud stacks (Vercel, Render, AWS) or simplifying GDPR and US CLOUD Act compliance.
 
+Full engineering migration guide (real cost math, zero downtime Caddy cutover, restore testing, and when to stay on Vercel): [docs/vercel-to-hetzner-eu-guide.md](docs/vercel-to-hetzner-eu-guide.md).
+
 ## Cost comparison (typical 5-person EU SaaS stack)
 
 | Component | US Managed PaaS (Vercel Pro + Managed DB + Logs) | Hetzner EU Self-Hosted Stack |
